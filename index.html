@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      background-color: #d9d9d9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calc {
+      background-color: #e6e6e6;
+      padding: 20px;
+      border-radius: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 66px);
+      gap: 10px;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+    }
+
+    input {
+      grid-column: span 4;
+      height: 70px;
+      width: 260px;
+      background-color: #ffffff;
+      border: none;
+      border-radius: 20px;
+      color: #333;
+      text-align: right;
+      padding: 20px;
+      font-size: 40px;
+      box-shadow: inset 0px 0px 8px rgba(0,0,0,0.15);
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #f2f2f2;
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      margin: 10px;
+      font-weight: bold;
+      font-size: 20px;
+      color: #333;
+      cursor: pointer;
+      box-shadow: 3px 3px 8px rgba(0,0,0,0.15),
+                  -3px -3px 8px rgba(255,255,255,0.8);
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #e0e0e0;
+      transform: scale(1.07);
+    }
+
+    .equal {
+      width: 120px;
+      border-radius: 40px;
+      background-color: #d0d0d0;
+    }
+
+    .equal:hover {
+      background-color: #c8c8c8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="calc">
+    <input type="text" id="inputext" placeholder="0">
+
+    <button onclick="clr()">C</button>
+    <button onclick="delChar()">DEL</button>
+    <button onclick="calculate('%')">%</button>
+    <button onclick="calculate('/')">/</button>
+
+    <button onclick="calculate('7')">7</button>
+    <button onclick="calculate('8')">8</button>
+    <button onclick="calculate('9')">9</button>
+    <button onclick="calculate('*')">*</button>
+
+    <button onclick="calculate('4')">4</button>
+    <button onclick="calculate('5')">5</button>
+    <button onclick="calculate('6')">6</button>
+    <button onclick="calculate('-')">-</button>
+
+    <button onclick="calculate('1')">1</button>
+    <button onclick="calculate('2')">2</button>
+    <button onclick="calculate('3')">3</button>
+    <button onclick="calculate('+')">+</button>
+
+    <button onclick="calculate('.')">.</button>
+    <button onclick="calculate('0')">0</button>
+
+    <button class="equal" onclick="Result()">=</button>
+  </div>
+
+  <script>
+    let result = document.getElementById("inputext");
+
+    function calculate(num) {
+      result.value += num;
+    }
+
+    function Result() {
+      try {
+        result.value = eval(result.value);
+      } catch (err) {
+        alert("Enter a valid input");
+      }
+    }
+
+    function clr() {
+      result.value = "";
+    }
+
+    function delChar() {
+      result.value = result.value.slice(0, -1);
+    }
+  </script>
+
+</body>
+
+</html>
